@@ -1,4 +1,4 @@
-const CACHE_NAME = 'criatorio-san-site-v1.0.0';
+const CACHE_NAME = 'criatorio-sam-site-v1.0.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -10,7 +10,7 @@ const CORE_ASSETS = [
   './app.js?v=1.0.0',
   './privacidade.html',
   './manifest.webmanifest',
-  './img/capa-criatorio-san.jpg',
+  './img/capa-criatorio-sam.jpg',
   './img/logo-emblema.png',
   './img/apple-touch-icon.png',
   './img/icon-192.png',
@@ -62,7 +62,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('criatorio-san-') && k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('criatorio-sam-') && k !== CACHE_NAME).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

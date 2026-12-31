@@ -1,15 +1,15 @@
-/* Criatório San — Livro de Registro (Android Native + iOS PWA / WKWebView) */
+/* Criatório Sam — Livro de Registro (Android Native + iOS PWA / WKWebView) */
 (function () {
   'use strict';
 
   const isAndroid = !!(window.StudNative && typeof window.StudNative.getDashboardStats === 'function');
   const isIosNative = !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.studIos);
-  const DEFAULT_RACAS = ['Galo Mura', 'Mura Puro', 'Mura Linhagem Criatório San', 'Mura Nacional'];
+  const DEFAULT_RACAS = ['Galo Mura', 'Mura Puro', 'Mura Linhagem Criatório Sam', 'Mura Nacional'];
 
   let currentTab = 'home';
   let prevTabBeforeFicha = 'home';
   let currentUser = null;
-  let appSettings = { default_raca: 'Galo Mura', default_responsavel: '', codigo_prefix: 'SAN-', next_seq: '1' };
+  let appSettings = { default_raca: 'Galo Mura', default_responsavel: '', codigo_prefix: 'SAM-', next_seq: '1' };
 
   // Book pagination state
   let bookState = {
@@ -335,7 +335,7 @@
     if (!recent.length) {
       rWrap.innerHTML = `
         <div class="empty-state">
-          <img src="img/logo-emblema.png" alt="Criatório San" />
+          <img src="img/logo-emblema.png" alt="Criatório Sam" />
           <p>Seu Livro de Registro está pronto!<br>Toque em <strong>+ Nova Ficha</strong> ou <strong>Lote / Ninhada</strong> para começar.</p>
         </div>`;
     } else {
@@ -1805,7 +1805,7 @@
   async function loadSettingsForm() {
     updateAccountPanel();
     appSettings = await Api.getSettings();
-    $('setPrefix').value = appSettings.codigo_prefix || 'SAN-';
+    $('setPrefix').value = appSettings.codigo_prefix || 'SAM-';
     $('setNextSeq').value = appSettings.next_seq || '1';
     $('setRaca').value = appSettings.default_raca || 'Galo Mura';
     $('setResp').value = appSettings.default_responsavel || '';

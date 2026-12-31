@@ -1,7 +1,7 @@
 {
-  "name": "Criatório San — Livro de Registro",
-  "short_name": "Criatório San",
-  "description": "Portal e Sistema Web Criatório San — Livro de Registro, Pedigree, Fotos e Controle de Plantel Galo Mura.",
+  "name": "Criatório Sam — Livro de Registro",
+  "short_name": "Criatório Sam",
+  "description": "Portal e Sistema Web Criatório Sam — Livro de Registro, Pedigree, Fotos e Controle de Plantel Galo Mura.",
   "start_url": "./sistema.html",
   "scope": "./",
   "display": "standalone",

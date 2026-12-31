@@ -1,10 +1,10 @@
 ============================================================
-CRIATÓRIO SAN — VERSÃO SITE (DESKTOP + TABLET + CELULAR)
+CRIATÓRIO SAM — VERSÃO SITE (DESKTOP + TABLET + CELULAR)
 Livro de Registro • Plantel Galo Mura
 ============================================================
 
 O que vem neste site:
-- index.html      -> Página inicial oficial (portal Criatório San)
+- index.html      -> Página inicial oficial (portal Criatório Sam)
 - sistema.html    -> Sistema Web completo (login CPF + senha alfanumérica,
                      fichas editáveis, fotos, PDF, WhatsApp, CSV e backup)
 - privacidade.html -> Política de Privacidade pronta para a Google Play Store
@@ -20,7 +20,7 @@ Ele abre automaticamente em: http://127.0.0.1:8080/
 ------------------------------------------------------------
 2) PUBLICAR NA INTERNET GRÁTIS (EM 1 MINUTO)
 ------------------------------------------------------------
-1. Descompacte o arquivo "Criatorio-San-Site-Web.zip".
+1. Descompacte o arquivo "Criatorio-Sam-Site-Web.zip".
 2. Acesse https://app.netlify.com/drop (ou Cloudflare Pages / Vercel / GitHub Pages).
 3. Arraste a pasta descompactada para a página.
 4. Pronto! Você ganha um link HTTPS oficial que:

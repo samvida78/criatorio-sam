@@ -1,12 +1,12 @@
 /*
- * Criatório San — iOS / PWA / Desktop Offline Adapter
+ * Criatório Sam — iOS / PWA / Desktop Offline Adapter
  * Uses IndexedDB (10,000+ birds + JPEG Blobs), HTML5 Canvas -> Binary PDF 1.4,
  * and native iOS WKWebView Share Sheet (UIActivityViewController) or Web Share API.
  */
 (function (global) {
   'use strict';
 
-  const DB_NAME = 'CriatorioSanDB';
+  const DB_NAME = 'CriatorioSamDB';
   const DB_VER = 4;
   const SITUACOES = ['Plantel', 'Venda', 'Empréstimo', 'Transferência', 'Óbito'];
 
@@ -90,7 +90,7 @@
 
   function formatCodigo(prefix, seq) {
     const n = String(Math.max(1, parseInt(seq, 10) || 1)).padStart(5, '0');
-    return (prefix || 'SAN-') + n;
+    return (prefix || 'SAM-') + n;
   }
 
   function str(v) {
@@ -103,7 +103,7 @@
     const map = {};
     rows.forEach((r) => { map[r.key] = r.value; });
     return {
-      codigo_prefix: map.codigo_prefix != null ? map.codigo_prefix : 'SAN-',
+      codigo_prefix: map.codigo_prefix != null ? map.codigo_prefix : 'SAM-',
       next_seq: map.next_seq != null ? map.next_seq : '1',
       default_raca: map.default_raca || 'Galo Mura',
       default_responsavel: map.default_responsavel || '',
@@ -117,7 +117,7 @@
     const tx = db.transaction('settings', 'readwrite');
     const st = tx.objectStore('settings');
     const entries = {
-      codigo_prefix: data.codigo_prefix != null ? str(data.codigo_prefix) : 'SAN-',
+      codigo_prefix: data.codigo_prefix != null ? str(data.codigo_prefix) : 'SAM-',
       next_seq: String(Math.max(1, parseInt(data.next_seq, 10) || 1)),
       default_raca: str(data.default_raca) || 'Galo Mura',
       default_responsavel: str(data.default_responsavel),
@@ -839,7 +839,7 @@
 
   function formatBirdWhatsAppText(bird) {
     const lines = [
-      '*CRIATÓRIO SAN — FICHA DE PEDIGREE*',
+      '*CRIATÓRIO SAM — FICHA DE PEDIGREE*',
       '_Plantel Galo Mura_',
       '',
       '*1. IDENTIFICAÇÃO E NINHADA*'
@@ -888,7 +888,7 @@
     push('Responsável', bird.assinatura_resp);
     push('Obs.', bird.observacoes);
     if (bird.photo_count > 0) lines.push('', 'Fotos na ficha: ' + bird.photo_count);
-    lines.push('_Criatório San • Livro de Registro_');
+    lines.push('_Criatório Sam • Livro de Registro_');
     return lines.join('\n');
   }
 
@@ -961,7 +961,7 @@
     }
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'Criatório San', text });
+        await navigator.share({ title: 'Criatório Sam', text });
         return { ok: true, message: 'Compartilhado!' };
       } catch (err) {
         if (err && err.name === 'AbortError') return { ok: true, message: 'Cancelado.' };
@@ -1163,7 +1163,7 @@
     ctx.textAlign = 'center';
     ctx.font = 'bold 38px Georgia, serif';
     ctx.fillStyle = '#09261a';
-    ctx.fillText('CRIATÓRIO SAN', headCx, y);
+    ctx.fillText('CRIATÓRIO SAM', headCx, y);
     y += 30;
     ctx.font = 'bold 18px -apple-system, Helvetica, Arial, sans-serif';
     ctx.fillStyle = '#4B5462';
@@ -1305,7 +1305,7 @@
     ctx.textAlign = 'center';
     ctx.font = 'bold 15px -apple-system, Helvetica, Arial, sans-serif';
     ctx.fillStyle = '#9A7B1C';
-    ctx.fillText('CRIATÓRIO SAN • LIVRO DE REGISTRO INDIVIDUAL DE PLANTEL', cx, H - 50);
+    ctx.fillText('CRIATÓRIO SAM • LIVRO DE REGISTRO INDIVIDUAL DE PLANTEL', cx, H - 50);
 
     return canvas;
   }
@@ -1358,7 +1358,7 @@
     ctx.textAlign = 'center';
     ctx.font = 'bold 15px -apple-system, Helvetica, Arial, sans-serif';
     ctx.fillStyle = '#9A7B1C';
-    ctx.fillText('CRIATÓRIO SAN • ' + pageLabel, W / 2, H - 50);
+    ctx.fillText('CRIATÓRIO SAM • ' + pageLabel, W / 2, H - 50);
     return canvas;
   }
 
@@ -1382,7 +1382,7 @@
     const list = sortBirds(applyFilter(all, filter), 'codigo');
     if (!list.length) throw new Error('Nenhuma ficha encontrada para exportar.');
 
-    const coverImg = await loadImage('img/capa-criatorio-san.jpg');
+    const coverImg = await loadImage('img/capa-criatorio-sam.jpg');
     const logoImg = await loadImage('img/logo-emblema.png');
     const pages = [];
 
@@ -1444,9 +1444,9 @@
 
     const pdfBlob = buildPdfBlobFromPages(pages);
     const stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '');
-    const fileName = `CriatorioSan_Livro_${stamp}.pdf`;
+    const fileName = `CriatorioSam_Livro_${stamp}.pdf`;
     const msg = list.length > maxPages ? `Exportadas primeiras ${maxPages} fichas (use CSV ou app Android para livros de milhares).` : '';
-    const res = await shareBlobOrDownload(pdfBlob, fileName, 'application/pdf', '*CRIATÓRIO SAN* — Livro de Registro', target);
+    const res = await shareBlobOrDownload(pdfBlob, fileName, 'application/pdf', '*CRIATÓRIO SAM* — Livro de Registro', target);
     if (msg) res.message = msg;
     return res;
   }
@@ -1476,7 +1476,7 @@
     }
     const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
     const stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '');
-    return shareBlobOrDownload(blob, `CriatorioSan_Planilha_${stamp}.csv`, 'text/csv', '*CRIATÓRIO SAN* — Planilha de Plantel', target);
+    return shareBlobOrDownload(blob, `CriatorioSam_Planilha_${stamp}.csv`, 'text/csv', '*CRIATÓRIO SAM* — Planilha de Plantel', target);
   }
 
   async function exportBackupJson(includePhotos, target, onProgress) {
@@ -1502,7 +1502,7 @@
       }
     }
     const payload = {
-      app: 'Criatório San',
+      app: 'Criatório Sam',
       version: '1.5.0',
       exportedAt: new Date().toISOString(),
       settings,
@@ -1512,7 +1512,7 @@
     };
     const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
     const stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '');
-    return shareBlobOrDownload(blob, `CriatorioSan_Backup_${stamp}.json`, 'application/json', '*CRIATÓRIO SAN* — Backup', target);
+    return shareBlobOrDownload(blob, `CriatorioSam_Backup_${stamp}.json`, 'application/json', '*CRIATÓRIO SAM* — Backup', target);
   }
 
   async function restoreBackupJsonFile(file) {
@@ -1697,17 +1697,17 @@
   }
 
   async function ensureInitialPlantelSeed(db) {
-    const flag = await reqToPromise(db.transaction('settings', 'readonly').objectStore('settings').get('seed_defaults_san_v100_done'));
+    const flag = await reqToPromise(db.transaction('settings', 'readonly').objectStore('settings').get('seed_defaults_sam_v100_done'));
     if (flag && flag.value === '1') return;
 
     const curSettings = await getSettings();
     const tx = db.transaction(['settings'], 'readwrite');
     const ss = tx.objectStore('settings');
-    if (!curSettings.codigo_prefix) ss.put({ key: 'codigo_prefix', value: 'SAN-' });
+    if (!curSettings.codigo_prefix) ss.put({ key: 'codigo_prefix', value: 'SAM-' });
     if (!curSettings.next_seq) ss.put({ key: 'next_seq', value: '1' });
     if (!curSettings.default_raca) ss.put({ key: 'default_raca', value: 'Galo Mura' });
     if (!curSettings.default_responsavel) ss.put({ key: 'default_responsavel', value: 'Alan' });
-    ss.put({ key: 'seed_defaults_san_v100_done', value: '1' });
+    ss.put({ key: 'seed_defaults_sam_v100_done', value: '1' });
     await txDone(tx);
   }
 
@@ -2155,7 +2155,7 @@
       if (!bird) throw new Error('Ficha não encontrada.');
       const pdfBlob = await generateBirdPdfBlob(bird, includePhotos);
       const label = (bird.codigo_ind || bird.nome || ('ave_' + birdId)).replace(/[^a-zA-Z0-9._-]+/g, '_');
-      return shareBlobOrDownload(pdfBlob, `CriatorioSan_Ficha_${label}.pdf`, 'application/pdf', '*CRIATÓRIO SAN* — Ficha de Pedigree', target);
+      return shareBlobOrDownload(pdfBlob, `CriatorioSam_Ficha_${label}.pdf`, 'application/pdf', '*CRIATÓRIO SAM* — Ficha de Pedigree', target);
     },
     shareBirdPhotoWithText: async (birdId, photoIdOrAll) => {
       const bird = await getBirdFull(birdId);
@@ -2170,7 +2170,7 @@
       const raw = await reqToPromise(db.transaction('fotos', 'readonly').objectStore('fotos').get(picked[0].id));
       const shareBlob = recordToBlob(raw);
       if (!shareBlob) return shareTextWhatsApp(text, '');
-      return shareBlobOrDownload(shareBlob, `CriatorioSan_${bird.codigo_ind || bird.id}.jpg`, 'image/jpeg', text, 'whatsapp');
+      return shareBlobOrDownload(shareBlob, `CriatorioSam_${bird.codigo_ind || bird.id}.jpg`, 'image/jpeg', text, 'whatsapp');
     },
     exportBookPdf,
     exportBookCsv,
