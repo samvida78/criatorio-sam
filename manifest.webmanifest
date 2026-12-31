@@ -1,0 +1,25 @@
+{
+  "name": "Criatório San — Livro de Registro",
+  "short_name": "Criatório San",
+  "description": "Portal e Sistema Web Criatório San — Livro de Registro, Pedigree, Fotos e Controle de Plantel Galo Mura.",
+  "start_url": "./sistema.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#09261A",
+  "theme_color": "#09261A",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
