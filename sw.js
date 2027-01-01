@@ -1,13 +1,14 @@
-const CACHE_NAME = 'criatorio-sam-site-v1.0.0';
+const CACHE_NAME = 'criatorio-sam-site-v1.1.0';
 const CORE_ASSETS = [
   './',
   './index.html',
   './landing.css',
   './sistema.html',
-  './desktop-web.css?v=1.0.0',
-  './styles.css?v=1.0.0',
-  './ios-adapter.js?v=1.0.0',
-  './app.js?v=1.0.0',
+  './desktop-web.css?v=1.1.0',
+  './styles.css?v=1.1.0',
+  './ios-adapter.js?v=1.1.0',
+  './supabase-cloud.js?v=1.1.0',
+  './app.js?v=1.1.0',
   './privacidade.html',
   './manifest.webmanifest',
   './img/capa-criatorio-sam.jpg',

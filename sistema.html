@@ -10,8 +10,8 @@
   <meta name="apple-mobile-web-app-title" content="Criatório Sam" />
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="styles.css?v=1.0.0" />
-  <link rel="stylesheet" href="desktop-web.css?v=1.0.0" />
+  <link rel="stylesheet" href="styles.css?v=1.1.0" />
+  <link rel="stylesheet" href="desktop-web.css?v=1.1.0" />
 </head>
 <body class="auth-locked">
   <!-- ==================== AUTH GATE (LOGIN / CRIAR CONTA COM CPF) ==================== -->
@@ -646,7 +646,7 @@
 
       <div class="panel">
         <div class="panel-head"><h3 class="panel-title">Sobre o Aplicativo</h3></div>
-        <p class="helper-text" id="aboutPlatformText">Criatório Sam — Livro de Registro v1.0.0. Controle completo para mais de 10.000 aves com login por CPF, painel Master de Usuários e Acessos, Gerentes automáticos (Rhuana e Gustavo), galeria de fotos otimizada e atualização instantânea.</p>
+        <p class="helper-text" id="aboutPlatformText">Criatório Sam — Livro de Registro v1.1.0. Sincronização em nuvem Supabase (PC, Android e iPhone) + modo offline. Controle completo para mais de 10.000 aves com login por CPF, painel Master de Usuários e Acessos, Gerentes automáticos (Rhuana e Gustavo), galeria de fotos otimizada e atualização instantânea.</p>
         <button class="btn btn-ghost btn-sm btn-block" type="button" style="margin-top:8px;" onclick="openModal('privacyModal')">📄 Ver Política de Privacidade</button>
       </div>
     </section>
@@ -1078,7 +1078,11 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="ios-adapter.js?v=1.0.0"></script>
-  <script src="app.js?v=1.0.0"></script>
+  <script>
+    window.PLANTEL_CLOUD_CONFIG = { url: 'https://wtyagtccbnkyqzxajdns.supabase.co', publishableKey: 'sb_publishable_9IndBmLDIwrd9zqSc6Hs6w_v1uf5vgY', criatorio: 'criatorio-sam' };
+  </script>
+  <script src="ios-adapter.js?v=1.1.0"></script>
+  <script src="supabase-cloud.js?v=1.1.0"></script>
+  <script src="app.js?v=1.1.0"></script>
 </body>
 </html>
